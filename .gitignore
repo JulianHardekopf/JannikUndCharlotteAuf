@@ -1,0 +1,24 @@
+# Build-Ergebnisse
+backend/target/
+frontend/dist/
+frontend/node_modules/
+frontend/*.tsbuildinfo
+# Gebautes Frontend, das nur fürs JAR hineinkopiert wird
+backend/src/main/resources/static/
+
+# Lokale Uploads & Daten
+data/
+backend/data/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Umgebungsvariablen / Geheimnisse
+.env
+.env.*
+!.env.example
+*.log

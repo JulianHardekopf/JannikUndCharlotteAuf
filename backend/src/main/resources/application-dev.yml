@@ -1,0 +1,20 @@
+# Lokale Entwicklung: ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+# Passwort für alle Dev-Accounts: "dev"
+app:
+  accounts:
+    - username: jannik
+      display-name: Jannik
+      password-hash: "$2a$12$ocIwKfdQIOkg46rdyjz2Ru7wGd5UKHtzaDlHAG0ly0BY7QpTz./MK"
+      sections: [COOKBOOK]
+    - username: charlotte
+      display-name: Charlotte
+      password-hash: "$2a$12$ocIwKfdQIOkg46rdyjz2Ru7wGd5UKHtzaDlHAG0ly0BY7QpTz./MK"
+      sections: [EXHIBITION]
+    - username: julian
+      display-name: Julian
+      password-hash: "$2a$12$ocIwKfdQIOkg46rdyjz2Ru7wGd5UKHtzaDlHAG0ly0BY7QpTz./MK"
+      admin: true
+
+logging:
+  level:
+    de.jannikundcharlotte: DEBUG

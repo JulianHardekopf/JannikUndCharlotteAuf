@@ -1,0 +1,42 @@
+# Lokale Entwicklung:
+#   docker compose up -d db            -> nur Postgres (Backend dann per ./mvnw spring-boot:run)
+#   docker compose --profile full up   -> Postgres + fertiges App-Image (wie auf Railway)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: jcauf
+      POSTGRES_USER: jcauf
+      POSTGRES_PASSWORD: jcauf
+    ports:
+      - "5433:5432"   # 5433, damit es nicht mit anderen lokalen Postgres-Instanzen kollidiert
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jcauf -d jcauf"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    profiles: ["full"]
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: jcauf
+      PGUSER: jcauf
+      PGPASSWORD: jcauf
+      COOKIE_SECURE: "false"   # lokal ohne HTTPS
+      SPRING_PROFILES_ACTIVE: dev  # Dev-Accounts (Passwort "dev")
+    volumes:
+      - uploads:/data/uploads
+
+volumes:
+  db-data:
+  uploads:
